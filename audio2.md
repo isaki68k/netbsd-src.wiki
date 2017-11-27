@@ -1,1 +1,1 @@
-[Lune の PSGPCM 検討](luna-psgpcm)
+[Luna の PSGPCM 検討](luna-psgpcm)
