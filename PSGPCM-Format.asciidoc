@@ -1,0 +1,45 @@
+= PSGPCM Format
+
+
+* Indexed Format
++
+Z80 側でテーブルを参照して、実際にセットする値を求める。
+テーブルの種類が異なるだけで、s8, u8, table index の PSG ポートへの書き込み処理コードは同じ。
+[horizontal]
+Encoding:;;
+ 8bit encoding (s8, u8, or table index)
+Sampling Frequency:;;
+ < 20kHz (307clock/frameを実現できれば)
+precision,stride:;; (8,8)
+チャンネル間ジッタ:;;
+ あり。>24clock
+
+
+* Raw Format 
++
+Raw Format は書き込み方式により、2つ考えられる。データの並びとしては同じ。波形のエンコードをどうするかにより、同じ入力で同じデータ出力となるとは限らない。
++
+** A
++
+1 回の周期で 3 ch を書き換える方法
+[horizontal]
+Encoding:;;
+ unpacked 4bit x 3 encoding (PSG Volume value x 3)
+Sampling Frequency:;;
+  < 20kHz (307clock/frameを実現できれば)
+precision,stride:;; あえて言うなら(12,24)
+チャンネル間ジッタ:;;
+ あり。>24clock
+
+** B
++
+1 回の周期で 1 ch を書き換える方法。チャンネルは順繰り。
+[horizontal]
+Encoding:;;
+ 4bit encoding (PSG Volume value)
+Sampling Frequency:;;
+  < 40kHz/ch (153clock/frameを実現できれば)
+precision,stride:;; あえて言うなら(4,8)
+チャンネル間ジッタ:;;
+ 定義されない
+ 
